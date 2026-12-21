@@ -1,7 +1,21 @@
 # external-content-xblock
-Xblock for Open-EDX to insert an embeded raw html component 
 
-When creating a course in Studio, it is possible to integrate content
-from external tools such as Genially, Articulate, Padlet ... and many more.
-Right now, you should copy and paste an iframe code or create it by
-yourself (in HTML format) on a text or Raw HTML component.
+XBlock for Open edX to embed external web content (iframe/HTML) with a Studio authoring experience and a curated list of supported providers.
+
+**Runtime:** Python 3.11+ (tested with the Open edX Platform `py3-master` line on Python 3.13 / Django 5.2).
+
+## Install
+
+From a checkout:
+
+```bash
+pip install -e .
+```
+
+Or install the pinned revision declared in `requirements/py313-internal/runtime-public.in` on the platform repository.
+
+## Development
+
+```bash
+pip install -r requirements.txt
+```

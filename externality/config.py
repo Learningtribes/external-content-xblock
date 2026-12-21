@@ -1,7 +1,7 @@
-# -*- coding: utf-8 -*-
+from .resources import resource_string
 
 
-class _ExternalComponent(object):
+class _ExternalComponent:
     """Hold information of an external web content component on Studio page.
     """
     TAG_INFOGRAPHICS = r'Infographics'
@@ -35,14 +35,14 @@ class _ExternalComponent(object):
 
     @property
     def svg_image(self):
-        """Return svg image description"""
-        return self._get_externality_handler().resource_string(self.icon)
+        """Return svg image description."""
+        return resource_string(self.icon)
 
     def __str__(self):
         return self.name
 
 
-class SupportedExternalResources(object):
+class SupportedExternalResources:
     """An iterable object definition for listed `Tags` & `Sites`
     """
     _external_xblock_singleton = None
