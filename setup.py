@@ -1,19 +1,12 @@
 """Setup for External Content XBlock."""
 
-from __future__ import absolute_import
-
 import os
 
 from setuptools import setup
 
 
 def package_data(pkg, roots):
-    """Generic function to find package_data.
-
-    All of the files under each of the `roots` will be declared as package
-    data for package `pkg`.
-
-    """
+    """Declare all files under `roots` as package data for `pkg`."""
     data = []
     for root in roots:
         for dirname, _, files in os.walk(os.path.join(pkg, root)):
@@ -25,16 +18,23 @@ def package_data(pkg, roots):
 
 setup(
     name='externality-xblock',
-    version='0.1',
+    version='0.2',
     description='External Web Content XBlock',
     license='MPL',
+    python_requires='>=3.11',
     packages=[
         'externality',
     ],
     install_requires=[
-        'XBlock>=1.2.9',
-        'web-fragments>=0.2.2'
+        'Django>=4.2',
+        'XBlock>=6.0',
+        'web-fragments>=4.0',
     ],
+    extras_require={
+        'test': [
+            'webob>=1.8,<2',
+        ],
+    },
     entry_points={
         'xblock.v1': [
             'externality = externality:ExternalContentXBlock',
