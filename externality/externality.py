@@ -11,9 +11,9 @@ from django.template import Context, Template
 from xblock.core import XBlock
 from xblock.exceptions import JsonHandlerError
 from xblock.fields import String, Scope
-from xblock.fragment import Fragment
+from web_fragments.fragment import Fragment
 
-from .config import SUPPORTED_EXTERNAL_RESOURCES, SupportedExternalResources
+from .config import SUPPORTED_EXTERNAL_RESOURCES
 from .resources import resource_string
 
 
@@ -41,7 +41,6 @@ class ExternalContentXBlock(XBlock):
 
     def render_template(self, template_path, context=None):
         """Evaluate a template by resource path, applying the provided context."""
-        SupportedExternalResources.assign_externality_handle(self)
         template = Template(resource_string(template_path))
         return template.render(Context(context or {}))
 

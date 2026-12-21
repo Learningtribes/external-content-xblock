@@ -30,6 +30,11 @@ setup(
         'XBlock>=6.0',
         'web-fragments>=4.0',
     ],
+    extras_require={
+        'test': [
+            'webob>=1.8,<2',
+        ],
+    },
     entry_points={
         'xblock.v1': [
             'externality = externality:ExternalContentXBlock',

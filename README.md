@@ -18,4 +18,6 @@ Or install the pinned revision declared in `requirements/py313-internal/runtime-
 
 ```bash
 pip install -r requirements.txt
+pip install -e ".[test]"
+python -m unittest discover -s tests
 ```

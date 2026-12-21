@@ -2,32 +2,25 @@ from .resources import resource_string
 
 
 class _ExternalComponent:
-    """Hold information of an external web content component on Studio page.
-    """
+    """Hold information of an external web content component on Studio page."""
+
     TAG_INFOGRAPHICS = r'Infographics'
     TAG_PRESENTATION = r'Presentation'
     TAG_VIDEO = r'Video'
     TAG_COLLABORATIVE = r'Collaborative'
     TAG_POLL = r'Poll'
     TAG_SCREEN_RECORDER = r'Screen Recorder'
-    # The order of items in `ALL_TAGS` would be used as Tabs order in Author_View
     ALL_TAGS = [TAG_COLLABORATIVE, TAG_INFOGRAPHICS, TAG_PRESENTATION, TAG_POLL, TAG_SCREEN_RECORDER, TAG_VIDEO]
 
-    def __init__(self, icon, name, description, tags, paying, site_link, get_externality_handler):
-        """Constructor of External Web Content Configuration ( Support Image/Icon `SVG` only )
-
-            @param icon:    path of Image SVG
-            @type icon:     string
-        """
+    def __init__(self, icon, name, description, tags, paying, site_link):
         self.icon = icon
         self.name = name
         self.description = description
         self.tags = list(tags) if isinstance(tags, (list, tuple)) else [tags]
         self.paying = paying
         self.site_link = site_link
-        self._get_externality_handler = get_externality_handler
 
-        if not all([tag in _ExternalComponent.ALL_TAGS for tag in self.tags]):
+        if not all(tag in _ExternalComponent.ALL_TAGS for tag in self.tags):
             raise NameError('Unsupported tags : {}'.format(str(self.tags)))
 
     def get_tags_set(self):
@@ -43,12 +36,9 @@ class _ExternalComponent:
 
 
 class SupportedExternalResources:
-    """An iterable object definition for listed `Tags` & `Sites`
-    """
-    _external_xblock_singleton = None
+    """An iterable object definition for listed `Tags` & `Sites`."""
 
     def __init__(self):
-        """Initialize external resources vector"""
         self._listed_tags = set()
         self._resources = []
 
@@ -113,7 +103,7 @@ class SupportedExternalResources:
             tags=_ExternalComponent.TAG_INFOGRAPHICS,
             paying=True,
             site_link=r'https://www.thinglink.com/',
-            description=u'Create unique experiences with interactive images, videos & 360° media.'
+            description=r'Create unique experiences with interactive images, videos & 360° media.'
         )
         self._add_resource(
             icon='static/images/Typeform.svg', name='Typeform',
@@ -131,44 +121,16 @@ class SupportedExternalResources:
         )
 
     def _add_resource(self, *args, **kwargs):
-        """Add new External Web Content Configuration to vector"""
-        # append get method obj. of xblock instance method
-        kwargs['get_externality_handler'] = self.get_externality_handler
-
         external_component = _ExternalComponent(*args, **kwargs)
         self._listed_tags.update(external_component.get_tags_set())
         self._resources.append(external_component)
 
     def __iter__(self):
-        """Return an iterable object"""
         return iter(self._resources)
 
     @property
     def listed_tags(self):
-        """Return supported tags which were appended in method def __init__()
-        """
         return [tag for tag in _ExternalComponent.ALL_TAGS if tag in self._listed_tags]
-
-    @classmethod
-    def assign_externality_handle(cls, obj):
-        """Assign instance of external web content xblock to a class member
-
-            @param obj:     instance of external web content xblock
-            @type obj:      ExternalContentXBlock
-            @return:        instance of xblock
-            @rtype:         ExternalContentXBlock
-        """
-        if not cls._external_xblock_singleton:
-            cls._external_xblock_singleton = obj
-
-        return cls._external_xblock_singleton
-
-    def get_externality_handler(self):
-        """Return instance of external web content xblock"""
-        if not SupportedExternalResources._external_xblock_singleton:
-            raise ValueError('Invalid `SupportedExternalResources._external_xblock_singleton`. (None)')
-
-        return SupportedExternalResources._external_xblock_singleton
 
 
 SUPPORTED_EXTERNAL_RESOURCES = SupportedExternalResources()
